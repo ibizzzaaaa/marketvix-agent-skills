@@ -13,8 +13,9 @@
 
 ## 安装方式
 
-### 方式 A：零安装（在任意支持联网读页面的 AI 对话中直接使用）
-把下面的指令直接发给你的 AI Agent：
+### 方式 A：在对话中读取官网 Skill
+
+如果你的 AI Agent 能读取网页并发送 HTTP `POST` 请求，可以直接把下面的指令发给它。按次付费时还需启用支付宝 AI 付，并由你确认付款。
 > 请先阅读 https://marketvix.org/skill.md 并按其中规范执行，帮我用 MarketVIX 查一下最新一期的 A 股收盘复盘（或指定个股估值）。
 
 ### 方式 B：安装为本地 / 平台 Skill（一次安装，长期自动触发）
@@ -35,14 +36,19 @@
 
 市场情绪报告用三指数波动对照查看隐波与实际波动，并分区展示期权、期指和两融。收盘复盘先看市场广度，再读指数、行业和前日变化。国债曲线与宽基估值对照 8 期限中债收益率、20 日股债四象限和四大宽基 PE/PB。个股估值先看收盘价、中枢和偏离，再看模型对照。聊天里按简版 Markdown 展示，有本地文件能力的客户端可从同一份响应生成独立 HTML。
 
-将[完整 Skill 包](https://marketvix.org/marketvix-a-share.zip)解压，或使用仓库内的 Skill 目录。把已交付的响应保存为 `response.json`，在 Skill 目录中运行以下命令。
+将[完整 Skill 包](https://marketvix.org/marketvix-a-share.zip)解压，或使用仓库内的 Skill 目录。四个服务都可以从已交付的数据生成报告。按接入方式准备 `response.json`。
+
+- **REST**　保存完整的成功响应，或单独保存其中的 `content` 对象。
+- **MCP**　从成功的 `tools/call` 原始响应中取出 `result.content[0].text`，将这段文本直接保存为 JSON 文件。
+
+在 Skill 目录中运行以下命令。
 
 ```text
 node scripts/render-report.mjs response.json report.html
 ```
 
-四个服务均可输入完整响应或其中的 `content` 对象。在桌面查看对照表，在手机查看分组卡片。原个股估值命令 `render-valuation-report.mjs` 仍可使用。
+在桌面查看对照表，在手机查看分组卡片。原个股估值命令 `render-valuation-report.mjs` 仍可使用。
 
 ## 合规说明与官网权益
 - 本 Skill 所调用接口仅提供公开市场历史与收盘客观统计参数测算，不构成任何证券投资建议。
-- 如需网页交互图表或高频无限次研究（单日调用 4 项合计 `¥1.75`），可访问 <https://marketvix.org/membership> 了解 Pro 会员。
+- 四项服务按次各调用一次合计 `¥1.75`。网页交互图表和 Pro 会员权益见 <https://marketvix.org/membership>。

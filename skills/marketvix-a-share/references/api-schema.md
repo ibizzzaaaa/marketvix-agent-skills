@@ -1,6 +1,6 @@
 # MarketVIX Agent API 字段参考（v1）
 
-三个接口均遵循统一的 HTTP 402（Machine Pay / Alipay AI Pay）响应信封格式。
+四个按次付费接口均遵循统一的 HTTP 402（Machine Pay / Alipay AI Pay）响应信封格式。
 
 ---
 
