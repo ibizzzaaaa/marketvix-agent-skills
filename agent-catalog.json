@@ -1,0 +1,145 @@
+{
+  "schema_version": "1.0",
+  "version": "1.5.0",
+  "origin": "https://marketvix.org",
+  "provider": {
+    "name": "MarketVIX",
+    "url": "https://marketvix.org",
+    "contact_email": "service@marketvix.org"
+  },
+  "data_schedule": {
+    "is_intraday": false,
+    "frequency": "daily_eod",
+    "timezone": "Asia/Shanghai",
+    "updates": {
+      "stock_valuation": "20:45",
+      "market_snapshot": "21:00",
+      "close_review": "21:00",
+      "macro_rates_valuation": "21:00",
+      "margin_supplement": "next_trading_day_09:10"
+    },
+    "summary": "非实时盘中行情；个股财报估值于交易日北京时间 20:45 后更新，衍生品情绪、收盘复盘及国债收益率曲线与宽基估值于 21:00 后更新，两融于次交易日 09:10 补充；更新前查询 latest 返回上一已发布交易日。"
+  },
+  "disclaimer": "MarketVIX 仅提供公开市场历史与收盘客观统计指标及历史财报多模型定量估值参数测算结果，不构成任何证券投资建议、买卖指引或目标价预测。",
+  "mcp": {
+    "status": "available",
+    "available_now": true,
+    "endpoint": "https://marketvix.org/mcp",
+    "transport": "streamable-http",
+    "pro_daily_quota": {
+      "total_calls_per_day": 20,
+      "stock_valuation_calls_per_day": 10,
+      "timezone": "Asia/Shanghai"
+    }
+  },
+  "planned_distribution": {
+    "public_repo": "marketvix-agent-skills",
+    "npm_package": "@marketvix/mcp-server"
+  },
+  "discovery_paths": {
+    "agents_page": "/agents",
+    "api_catalog": "/.well-known/api-catalog",
+    "agent_card": "/.well-known/agent-card.json",
+    "mcp_card": "/.well-known/mcp.json",
+    "openapi": "/openapi.json",
+    "llms": "/llms.txt",
+    "llms_full": "/llms-full.txt",
+    "skill": "/skill.md",
+    "skill_schema": "/references/api-schema.md",
+    "skill_zip": "/marketvix-a-share.zip"
+  },
+  "free_endpoints": [
+    {
+      "key": "status",
+      "tool_name": "get_market_status",
+      "input_schema": {"type": "object", "properties": {}, "additionalProperties": false},
+      "path": "/api/agent/v1/status",
+      "methods": ["GET", "POST"],
+      "name": "MarketVIX 数据发布日历与服务状态查询",
+      "summary": "免付费查询各模块最新已发布有效交易日、北京时间日频更新节奏与 Agent 服务目录。",
+      "rate_limit": "60 次 / 60 秒（按客户端 IP）",
+      "tags": ["a-share", "status", "calendar", "discovery"]
+    },
+    {
+      "key": "stock_search",
+      "tool_name": "search_a_share_stock",
+      "input_schema": {"type": "object", "properties": {"query": {"type": "string"}}, "additionalProperties": false, "required": ["query"]},
+      "path": "/api/agent/v1/stock-search",
+      "methods": ["GET", "POST"],
+      "name": "A股财报估值标的检索与消歧",
+      "summary": "免付费按股票代码、3 位以上数字前缀或 2 字以上简称关键词检索最多 5 只候选标的，用于在调用个股估值前确认精确代码。",
+      "rate_limit": "30 次 / 60 秒（按客户端 IP）",
+      "tags": ["a-share", "stock-search", "symbol-resolution"]
+    },
+    {
+      "key": "pulse_preview",
+      "tool_name": "get_market_pulse_preview",
+      "input_schema": {"type": "object", "properties": {"date": {"type": "string", "default": "latest"}}, "additionalProperties": false},
+      "path": "/api/agent/v1/pulse-preview",
+      "methods": ["GET", "POST"],
+      "name": "A股收盘市场脉搏极简预览",
+      "summary": "免付费查询指定或最新已发布交易日的极简市场状态标签、2 个代表指数与全市场涨跌家数概览。",
+      "rate_limit": "20 次 / 60 秒（按客户端 IP）",
+      "tags": ["a-share", "market-pulse", "breadth-overview"]
+    }
+  ],
+  "paid_endpoints": [
+    {
+      "key": "market_snapshot",
+      "tool_name": "get_market_snapshot",
+      "input_schema": {"type": "object", "properties": {"date": {"type": "string", "default": "latest"}}, "additionalProperties": false},
+      "path": "/api/agent/v1/market-snapshot",
+      "methods": ["POST", "GET"],
+      "name": "A股波动率与市场情绪日度统计",
+      "price_cny": "0.50",
+      "amount_cents": 50,
+      "service_id": "API_E2064642161241CF",
+      "update_time_bjt": "21:00（两融次日 09:10 补充）",
+      "summary": "非实时盘中行情；返回沪深300/上证50/中证1000期权隐波与 RV5/20/60、期限结构、持仓峰值行权价、四维 PCR、四大期指基差 120 日分位/20 日价仓象限/中信席位、两融及 14 项日度信号。",
+      "tags": ["a-share", "volatility", "options", "pcr", "futures", "margin"]
+    },
+    {
+      "key": "close_review",
+      "tool_name": "get_close_review",
+      "input_schema": {"type": "object", "properties": {"date": {"type": "string", "default": "latest"}}, "additionalProperties": false},
+      "path": "/api/agent/v1/close-review",
+      "methods": ["POST", "GET"],
+      "name": "A股收盘复盘结构化数据查询",
+      "price_cny": "0.30",
+      "amount_cents": 30,
+      "service_id": "API_C119E936D3F74F6A",
+      "update_time_bjt": "21:00",
+      "summary": "非实时盘中行情；返回主要宽基指数、市场广度与近 60 日分位、涨跌停/炸板与连板梯队、11 个一级行业轮动集中度、前 5 活跃股连榜天数及跨市场衍生品交叉验证。",
+      "tags": ["a-share", "close-review", "breadth", "sectors", "rotation"]
+    },
+    {
+      "key": "stock_valuation",
+      "tool_name": "get_stock_valuation",
+      "input_schema": {"type": "object", "properties": {"symbol": {"type": "string"}}, "additionalProperties": false, "required": ["symbol"]},
+      "path": "/api/agent/v1/stock-valuation",
+      "methods": ["POST", "GET"],
+      "name": "A股个股历史财报多模型估值查询",
+      "price_cny": "0.80",
+      "amount_cents": 80,
+      "service_id": "API_E1E97C27E20441A0",
+      "update_time_bjt": "20:45",
+      "summary": "非实时盘中行情；按代码或简称查询单只 A 股基于历史已披露财报的多模型定量估值区间与中枢、入选与排除模型依据、可比同业、反向估值隐含增速、4 年年报/5 季报趋势与财报红黄灯。",
+      "tags": ["a-share", "valuation", "financials", "dcf", "peers"]
+    },
+    {
+      "key": "macro_rates_valuation",
+      "tool_name": "get_macro_rates_valuation",
+      "input_schema": {"type": "object", "properties": {"date": {"type": "string", "default": "latest"}}, "additionalProperties": false},
+      "path": "/api/agent/v1/macro-rates-valuation",
+      "methods": ["POST", "GET"],
+      "name": "国债收益率曲线与宽基估值查询",
+      "price_cny": "0.15",
+      "amount_cents": 15,
+      "service_id": "API_D312386B06934147",
+      "alipay_402_ready": true,
+      "update_time_bjt": "21:00",
+      "summary": "非实时盘中行情；返回 3M–30Y 共 8 个关键期限中国国债收益率与周/月 BP 变动、10Y−1Y 与 30Y−10Y 期限利差、近 20 日沪深300与10年期国债股债四象限统计，以及上证50/沪深300/中证500/中证1000 当期 PE/PE_TTM/PB/换手率。",
+      "tags": ["a-share", "macro", "gov-bond", "yield-curve", "index-valuation"]
+    }
+  ]
+}

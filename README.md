@@ -1,0 +1,31 @@
+# MarketVIX A 股 Agent Skills
+
+MarketVIX 提供 A 股日频收盘统计和历史财报估值，不提供盘中行情或投资建议。支持直接连接 Remote MCP，也可以只安装 [marketvix-a-share Skill](skills/marketvix-a-share/SKILL.md)。
+
+## 从零连接：无需 Key 的免费试用
+
+用 Cursor 新建空项目，在项目的 `.cursor/mcp.json` 写入以下配置。在 MCP 设置里启用 `marketvix`（如有信任提示，先核对域名）。Cherry Studio 用户可新建 MCP 服务器，选择 **Streamable HTTP**，URL 填同一地址，不填请求头。
+
+```json
+{
+  "mcpServers": {
+    "marketvix": { "url": "https://marketvix.org/mcp" }
+  }
+}
+```
+
+连接后应发现 **7 个工具**。第一次可以问：“仅调用免费的 `get_market_status`，告诉我最新已发布数据的日期，不调用深度工具。”另外两个免费工具为 `search_a_share_stock` 和 `get_market_pulse_preview`。
+
+## Pro 会员与按次付费是两条不同路径
+
+- 深度工具：`get_market_snapshot`（市场快照）、`get_close_review`（收盘复盘）、`get_stock_valuation`（个股估值）、`get_macro_rates_valuation`（国债曲线与宽基估值）。在期 Pro 会员可在 [官网 Agent 页](https://marketvix.org/agents) 创建 Key，在客户端的**私有请求头**配置 `Authorization: Bearer <个人 Key>`。不要将真实 Key 放进聊天、仓库或分享的配置文件。
+- 同账号所有 Key 在 REST 与 MCP **共享**北京时间自然日 20 次深度调用，其中个股估值最多 10 次。没有 Key 或额度不足时不会自动转为扣款。
+- 如需按次购买，须先得到用户同意，改走 REST 的支付宝 HTTP 402 流程。详见 [Skill 使用说明](skills/marketvix-a-share/README.md)和[字段参考](skills/marketvix-a-share/references/api-schema.md)。
+
+## 分享配置前保护你的 Key
+
+上面的匿名配置可以分享。使用 Pro 时，把真实 Key 保存在客户端私有设置或本机密钥管理器中；不要把带有真实 `Authorization` 请求头的 `.cursor/mcp.json` 提交到项目，也不要把它贴进 Issue、日志或截图。如果 Key 已公开，先到官网 Agent 页吊销旧 Key，再更新客户端；仅删除帖子或提交不能让旧 Key 失效。
+
+## 安装 Skill
+
+把 `skills/marketvix-a-share/` 整个目录复制到所用客户端的 Skills 目录。离线报告渲染命令在该 Skill 目录下执行；连接远程 MCP 不需要安装 Node.js 或 Python。[机器可读服务清单](agent-catalog.json) · [官网接入说明](https://marketvix.org/agents)。
