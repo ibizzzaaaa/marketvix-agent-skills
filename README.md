@@ -2,6 +2,8 @@
 
 MarketVIX 提供 A 股日频收盘统计和历史财报估值，不提供盘中行情或投资建议。支持直接连接 Remote MCP，也可以只安装 [marketvix-a-share Skill](skills/marketvix-a-share/SKILL.md)。
 
+Use this skill to look up end-of-day data for China's A-share market, including derivatives, government bond yields and stock valuations. Start with the free market-status query to see which trading dates are available.
+
 ## 从零连接：无需 Key 的免费试用
 
 用 Cursor 新建空项目，在项目的 `.cursor/mcp.json` 写入以下配置。在 MCP 设置里启用 `marketvix`（如有信任提示，先核对域名）。Cherry Studio 用户可新建 MCP 服务器，选择 **Streamable HTTP**，URL 填同一地址，不填请求头。
@@ -27,5 +29,13 @@ MarketVIX 提供 A 股日频收盘统计和历史财报估值，不提供盘中�
 上面的匿名配置可以分享。使用 Pro 时，把真实 Key 保存在客户端私有设置或本机密钥管理器中；不要把带有真实 `Authorization` 请求头的 `.cursor/mcp.json` 提交到项目，也不要把它贴进 Issue、日志或截图。如果 Key 已公开，先到官网 Agent 页吊销旧 Key，再更新客户端；仅删除帖子或提交不能让旧 Key 失效。
 
 ## 安装 Skill
+
+在项目目录运行以下命令，选择 `marketvix-a-share` 和你使用的客户端。
+
+```sh
+npx skills add ibizzzaaaa/marketvix-agent-skills
+```
+
+安装后，在该项目的新对话里问“MarketVIX 最新发布的数据是哪天？”，即可试用免费状态查询。
 
 把 `skills/marketvix-a-share/` 整个目录复制到所用客户端的 Skills 目录。离线报告渲染命令在该 Skill 目录下执行；连接远程 MCP 不需要安装 Node.js 或 Python。[机器可读服务清单](agent-catalog.json) · [官网接入说明](https://marketvix.org/agents)。
