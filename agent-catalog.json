@@ -32,8 +32,10 @@
       "timezone": "Asia/Shanghai"
     }
   },
+  "distribution": {
+    "public_repo": "https://github.com/ibizzzaaaa/marketvix-agent-skills"
+  },
   "planned_distribution": {
-    "public_repo": "marketvix-agent-skills",
     "npm_package": "@marketvix/mcp-server"
   },
   "discovery_paths": {
