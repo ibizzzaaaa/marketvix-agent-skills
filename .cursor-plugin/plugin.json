@@ -1,0 +1,18 @@
+{
+  "name": "marketvix-a-share",
+  "displayName": "MarketVIX A-Share Research",
+  "version": "1.0.0",
+  "description": "Look up Chinese A-share stocks, end-of-day market breadth and release dates. Access research reports on market sentiment, the close, bond yields and company-specific valuation models with MarketVIX Pro.",
+  "author": {
+    "name": "MarketVIX"
+  },
+  "homepage": "https://marketvix.org/agents/",
+  "repository": "https://github.com/ibizzzaaaa/marketvix-agent-skills",
+  "license": "MIT",
+  "keywords": [
+    "a-shares",
+    "market-data",
+    "valuation"
+  ],
+  "mcpServers": "./mcp.json"
+}
