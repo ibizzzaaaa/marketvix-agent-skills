@@ -1,8 +1,17 @@
-# MarketVIX A 股 Agent Skills
+# MarketVIX A 股研究 · Agent Skill 与 API
 
-MarketVIX 提供 A 股日频收盘统计和历史财报估值，不提供盘中行情或投资建议。支持直接连接 Remote MCP，也可以只安装 [marketvix-a-share Skill](skills/marketvix-a-share/SKILL.md)。
+通过 [MarketVIX Skill](skills/marketvix-a-share/SKILL.md)、Remote MCP 或 REST API 查询 A 股日频收盘数据和历史财报估值。
 
-Use this skill to look up end-of-day data for China's A-share market, including derivatives, government bond yields and stock valuations. Start with the free market-status query to see which trading dates are available.
+**免费查询**可查各模块最新发布的交易日、按简称或代码查股票，以及查看收盘指数和涨跌家数。
+
+| 深度工具 | 一次调用能查到什么 |
+| --- | --- |
+| 个股财报估值 `get_stock_valuation` | 按行业和盈利阶段选用同业 PB/ROE、周期 PE、现金流折现（DCF）等模型，返回估值区间与中枢、各模型权重和取舍理由、可比同业及财报风险提示。 |
+| 市场快照 `get_market_snapshot` | 三大指数的期权隐含波动率与实际波动率、期限结构、认沽／认购比（PCR），以及股指期货基差、席位和两融变化。 |
+| 收盘复盘 `get_close_review` | 主要指数表现、市场涨跌家数与广度历史分位、涨跌停和连板梯队、11 个行业的轮动与成交集中度。 |
+| 国债与宽基估值 `get_macro_rates_valuation` | 3 个月至 30 年的国债收益率曲线、期限利差、近 20 日股债表现，以及四个宽基指数的 PE、PB 和换手率。 |
+
+MarketVIX provides end-of-day A-share market data and company-specific valuation ranges, including model weights, selection rationale and financial risk flags.
 
 ## 从零连接：无需 Key 的免费试用
 
