@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "marketvix": {
+      "type": "http",
+      "url": "https://marketvix.org/mcp"
+    }
+  }
+}

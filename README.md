@@ -13,6 +13,10 @@
 
 MarketVIX provides end-of-day A-share market data and company-specific valuation ranges, including model weights, selection rationale and financial risk flags.
 
+## Cursor 插件
+
+从本仓库安装 Cursor 插件后，在插件设置中启用 MarketVIX。插件包含 A 股研究 Skill，并连接 `https://marketvix.org/mcp`。首次可问「最近已发布的 A 股交易日，有多少只股票上涨、多少只下跌？」这项查询无需账号。
+
 ## 从零连接：无需 Key 的免费试用
 
 用 Cursor 新建空项目，在项目的 `.cursor/mcp.json` 写入以下配置。在 MCP 设置里启用 `marketvix`（如有信任提示，先核对域名）。Cherry Studio 用户可新建 MCP 服务器，选择 **Streamable HTTP**，URL 填同一地址，不填请求头。
