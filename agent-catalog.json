@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "origin": "https://marketvix.org",
   "provider": {
     "name": "MarketVIX",
@@ -25,6 +25,7 @@
     "status": "available",
     "available_now": true,
     "endpoint": "https://marketvix.org/mcp",
+    "oauth_endpoint": "https://marketvix.org/mcp/oauth",
     "transport": "streamable-http",
     "pro_daily_quota": {
       "total_calls_per_day": 20,
@@ -43,6 +44,8 @@
     "api_catalog": "/.well-known/api-catalog",
     "agent_card": "/.well-known/agent-card.json",
     "mcp_card": "/.well-known/mcp.json",
+    "oauth_protected_resource": "/.well-known/oauth-protected-resource/mcp/oauth",
+    "oauth_authorization_server": "/.well-known/oauth-authorization-server",
     "openapi": "/openapi.json",
     "llms": "/llms.txt",
     "llms_full": "/llms-full.txt",
