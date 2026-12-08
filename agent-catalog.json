@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "origin": "https://marketvix.org",
   "provider": {
     "name": "MarketVIX",
@@ -27,11 +27,22 @@
     "endpoint": "https://marketvix.org/mcp",
     "oauth_endpoint": "https://marketvix.org/mcp/oauth",
     "transport": "streamable-http",
+    "free_daily_quota": {
+      "total_calls_per_day": 2,
+      "email_verified_required": true,
+      "ip_calls_per_day": 10,
+      "max_active_keys": 2,
+      "timezone": "Asia/Shanghai"
+    },
     "pro_daily_quota": {
       "total_calls_per_day": 20,
       "stock_valuation_calls_per_day": 10,
+      "max_active_keys": 5,
       "timezone": "Asia/Shanghai"
-    }
+    },
+    "same_day_delivery_replay": true,
+    "quota_reset_local_time": "00:00",
+    "membership_url": "https://marketvix.org/membership"
   },
   "distribution": {
     "public_repo": "https://github.com/ibizzzaaaa/marketvix-agent-skills"

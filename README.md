@@ -29,13 +29,14 @@ MarketVIX provides end-of-day A-share market data and company-specific valuation
 
 ## Pro 会员与按次付费是两条不同路径
 
-- 深度工具：`get_market_snapshot`（市场快照）、`get_close_review`（收盘复盘）、`get_stock_valuation`（个股估值）、`get_macro_rates_valuation`（国债曲线与宽基估值）。在期 Pro 会员可在 [官网 Agent 页](https://marketvix.org/agents) 创建 Key，在客户端的**私有请求头**配置 `Authorization: Bearer <个人 Key>`。不要将真实 Key 放进聊天、仓库或分享的配置文件。
+- 深度工具：`get_market_snapshot`（市场快照）、`get_close_review`（收盘复盘）、`get_stock_valuation`（个股估值）、`get_macro_rates_valuation`（国债曲线与宽基估值）。已验证邮箱的免费用户与 Pro 会员可在 [官网 Agent 页](https://marketvix.org/agents) 创建 Key，在客户端的**私有请求头**配置 `Authorization: Bearer <个人 Key>`。不要将真实 Key 放进聊天、仓库或分享的配置文件。
 - 同账号所有 Key 在 REST 与 MCP **共享**北京时间自然日 20 次深度调用，其中个股估值最多 10 次。没有 Key 或额度不足时不会自动转为扣款。
+- 验证邮箱后每日 2 次深度查询，Pro 每日 20 次（个股估值最多 10 次）。OAuth、个人 Key 和 REST 按账号共享额度，北京时间零点重置。
 - 如需按次购买，须先得到用户同意，改走 REST 的支付宝 HTTP 402 流程。详见 [Skill 使用说明](skills/marketvix-a-share/README.md)和[字段参考](skills/marketvix-a-share/references/api-schema.md)。
 
 ## 分享配置前保护你的 Key
 
-上面的匿名配置可以分享。使用 Pro 时，把真实 Key 保存在客户端私有设置或本机密钥管理器中；不要把带有真实 `Authorization` 请求头的 `.cursor/mcp.json` 提交到项目，也不要把它贴进 Issue、日志或截图。如果 Key 已公开，先到官网 Agent 页吊销旧 Key，再更新客户端；仅删除帖子或提交不能让旧 Key 失效。
+上面的匿名配置可以分享。使用个人 Key 时，把真实 Key 保存在客户端私有设置或本机密钥管理器中；不要把带有真实 `Authorization` 请求头的 `.cursor/mcp.json` 提交到项目，也不要把它贴进 Issue、日志或截图。如果 Key 已公开，先到官网 Agent 页吊销旧 Key，再更新客户端；仅删除帖子或提交不能让旧 Key 失效。
 
 ## 安装 Skill
 

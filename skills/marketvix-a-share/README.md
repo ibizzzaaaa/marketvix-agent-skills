@@ -1,6 +1,6 @@
 # MarketVIX A股 Agent Skill（`marketvix-a-share`）
 
-用 [MarketVIX](https://marketvix.org) 查 A 股已发布的收盘数据和财报估值。可免费查最新发布日期、股票代码和市场涨跌概览。下表四项深度查询可使用 Pro 配额，也可经用户确认后通过支付宝 HTTP 402 按次付费。
+用 [MarketVIX](https://marketvix.org) 查 A 股已发布的收盘数据和财报估值。可免费查最新发布日期、股票代码和市场涨跌概览。下表四项深度查询可使用免费或 Pro 账号配额，也可经用户确认后通过支付宝 HTTP 402 按次付费。
 
 ## 包含能力与定价
 
@@ -21,7 +21,7 @@
 > 请先阅读 https://marketvix.org/skill.md 并按其中规范执行，帮我用 MarketVIX 查一下最新一期的 A 股收盘复盘（或指定个股估值）。
 
 ### 方式 B：安装为本地 / 平台 Skill（一次安装，长期自动触发）
-- 将包含本 README 与 `SKILL.md` 的整个 `marketvix-a-share/` 目录复制到你的 Agent Skills 目录（例如 `~/.openclaw/skills/marketvix-a-share/` 或 `~/.claude/skills/marketvix-a-share/`）。不安装 Skill 也可以连接 `https://marketvix.org/mcp`：3 个免费探针无需账号，4 个深度工具需在期 Pro Key，详见 [Remote MCP 与会员 Key](SKILL.md#remote-mcp-与会员-key)。
+- 将包含本 README 与 `SKILL.md` 的整个 `marketvix-a-share/` 目录复制到你的 Agent Skills 目录（例如 `~/.openclaw/skills/marketvix-a-share/` 或 `~/.claude/skills/marketvix-a-share/`）。不安装 Skill 也可以通过 `https://marketvix.org/mcp/oauth` 登录，或连接 `https://marketvix.org/mcp`：3 个免费探针无需账号，4 个深度工具支持 OAuth 一键登录或个人 API Key。验证邮箱后免费版每日 2 次，Pro 每日 20 次（个股估值最多 10 次），北京时间零点重置，详见 [Remote MCP 与会员 Key](SKILL.md#remote-mcp-与会员-key)。
 - **前置付款能力**：按次付费需在 Agent 侧启用支付宝官方 AI 付能力（如 `alipay-payment-skill` / `@alipay/agent-payment`）。启用说明用于安装或开通工具，本单付款入口由买方工具处理签名报价后生成。[支付宝官方启用说明](https://github.com/alipay/payment-skills#installation)
 
 ## 按次购买与续购
@@ -33,7 +33,7 @@
 ## 数据更新时间说明（重要）
 所有数据均为**日频收盘与历史财报客观统计**，**非实时盘中行情**：
 - **个股财报多模型估值**：交易日北京时间 **`20:45`** 后更新当日快照
-- **衍生品情绪与收盘复盘**：交易日北京时间 **`21:00`** 后更新当日数据
+- **衍生品情绪、收盘复盘与国债宽基估值**：交易日北京时间 **`21:00`** 后更新当日数据
 - **两融余额分项**：次交易日北京时间 **`09:10`** 补充
 
 在晚间更新完成前查询 `"latest"`，系统会返回上一已发布交易日数据，并在支付前的 HTTP `402` 响应中通过 `data_as_of` 与 `update_schedule` 明确提示。

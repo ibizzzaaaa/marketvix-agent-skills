@@ -1,6 +1,6 @@
 # MarketVIX Agent API 字段参考（v1）
 
-四个按次付费接口均遵循统一的 HTTP 402（Machine Pay / Alipay AI Pay）响应信封格式。
+四个深度接口共享账号配额，也支持匿名 REST 通过支付宝 HTTP 402 按次购买。
 
 ---
 
@@ -28,6 +28,7 @@
 | `amount` / `currency` / `price_display` | 报价金额字符串、币种字符串与展示价格，如 `"0.30"`、`"CNY"`、`"¥0.30"`。 |
 | `charge_state` / `charge_notice` | 首次报价为 `not_charged` / 「目前尚未扣款」。带 `reason` 的补报为 `pending_confirmation` / 「原订单支付结果待确认」。 |
 | `client_fallback_message` | 字符串，只显示正文的客户端可直接使用。 |
+| `agents_url` | 账号与接入说明，可使用邮箱验证后的免费额度。 |
 | `setup_url` / `setup_label` / `setup_is_payment_entry` | 支付宝官方启用说明的 URL、标签和固定布尔值 `false`。 |
 | `free_preview_url` / `free_preview_label` | 免费市场摘要的 URL 和标签。 |
 | `distinction_note` | 字符串，说明真实付款入口由买方工具依据 `Payment-Needed` 生成。 |
@@ -58,6 +59,24 @@
 | `FULFILLMENT_CONFIRM_FAILED` | `ok: false`、`message`（资源已生成，履约确认暂未完成）、`out_trade_no`、`trade_no` |
 
 两种响应都提示「正在查询这笔订单的支付结果」。有原 `Payment-Proof` 时用同一凭证重试原 URL、HTTP 方法、请求体和业务请求头。若结果未知，通过买方工具按原交易查询。未发起支付且原报价仍有效时沿用原 `Payment-Needed`。只有确认旧报价过期且未支付，才向用户展示新报价。带 `reason` 的 402 也应先查原单。
+
+### 1.4 账号配额交付（HTTP `200`）
+
+REST 通过个人 API Key 调用。MCP 支持资源匹配的 OAuth 令牌或个人 API Key，工具的文本结果中包含相同的 JSON 对象。会返回 `ok`、`resource_id`、`content`、签名 `report_url` 和 `card_svg_url`。
+
+- `access` 为 `free_quota` 或 `pro_quota`（含 Ultra）；OAuth 另带 `auth_method: "oauth2"`。
+- `deduplicated: true` 表示本账号同日同参数与数据版本的报告已复用。当日额度用完后仍能重放已交付版本。
+- `meta.quota` 包含 `tier`（`free` / `pro` / `ultra`）、`daily_limit`、`used_today`、`remaining_today`、`stock_valuation_remaining`、`reset_at`（北京时间次日 `00:00+08:00`）。用量跨 4 项深度接口与凭证共享；降级后保留当天实际用量，剩余最低为 0。
+- 免费版每天 2 次，响应的 Markdown 附当天余量；Pro 每天 20 次，其中个股估值最多 10 次。免费版的网络日上限为 10 次新交付。
+
+| HTTP 状态与 `code` | 处理方式 |
+| --- | --- |
+| `403 EMAIL_NOT_VERIFIED` | 免费账号先按 `verify_email_url` 完成邮箱验证。 |
+| `429 QUOTA_EXCEEDED_FREE` / `QUOTA_EXCEEDED_PRO` | 查看 `quota` 与 `reset_at`。`upgrade_url` 指向会员页；仅在用户确认按次购买后走 `alipay_http402_endpoint`。 |
+| `429 FREE_IP_DAILY_LIMIT` | 当前网络的免费日上限已达，查看 `reset_at`。 |
+| `429 KEY_DAILY_LIMIT` | 此个人 Key 的独立日上限已达。 |
+| `409 MEMBERSHIP_CHANGED` | 账号权益变更，请重试。 |
+
 
 ---
 

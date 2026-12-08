@@ -1,8 +1,8 @@
 ---
 name: marketvix-a-share
-description: 查询 A 股日频收盘数据与财报估值。免费查发布日期、股票代码及涨跌概览。深度工具覆盖期权隐波与实际波动率、期限倒挂、持仓峰值行权价、PCR、期指基差与席位、两融，收盘涨跌停与行业轮动，国债曲线与宽基估值，以及按行业和盈利阶段选模的个股估值（PB/ROE、周期 PE、DCF 等），返回估值区间、模型权重及取舍理由。
+description: 查询 A 股日频收盘数据与财报估值。免登录查发布日期、股票代码及涨跌概览；支持 OAuth 2.1，验证邮箱后免费每日 2 次深度查询（Pro 每日 20 次），或经确认通过 REST 按次调用。深度工具覆盖期权隐波与实际波动率、期限倒挂、持仓峰值行权价、PCR、期指基差与席位、两融，收盘涨跌停与行业轮动，国债曲线与宽基估值，以及按行业和盈利阶段选模的个股估值（PB/ROE、周期 PE、DCF 等），返回估值区间、模型权重及取舍理由。
 metadata:
-  version: "1.6.0"
+  version: "1.6.1"
   author: "MarketVIX"
   homepage: "https://marketvix.org"
   skill_url: "https://marketvix.org/skill.md"
@@ -15,11 +15,15 @@ metadata:
 
 # MarketVIX A 股收盘统计与财报估值
 
-按用户要查的内容选择下表中的接口。免费查询可核对最新发布日期、股票代码和涨跌概览。四项深度服务支持 Pro 会员配额或经用户确认后通过 REST 按次付费。
+按用户要查的内容选择下表中的接口。免费查询可核对最新发布日期、股票代码和涨跌概览。四项深度服务优先使用账号配额，也可经用户确认后通过 REST 按次购买。
 
 ## Remote MCP 与会员 Key
 
-远程 URL：`https://marketvix.org/mcp`（Streamable HTTP）。匿名可发现全部 7 个工具并调用 3 个免费探针。深度查询可在客户端安全请求头配置 `Authorization: Bearer <个人 Key>`，不要写入提示词或工具参数。Key 由在期 Pro 会员在 <https://marketvix.org/agents> 创建。同账号所有 Key、MCP 与 REST 共用北京时间每日 20 次深度查询，其中个股估值最多 10 次。超限不自动付费；如需按次购买，请先征得用户同意，移除 Authorization，按下述 REST 402 流程操作。
+优先在支持 OAuth 2.1 的客户端连接 `https://marketvix.org/mcp/oauth`（Streamable HTTP），按提示登录授权。`https://marketvix.org/mcp` 可匿名发现全部 7 个工具并调用 3 个免费探针，也可使用对应资源的 OAuth 令牌或个人 Key。`mcp:pro` 是深度工具的授权标识，免费账号验证邮箱后也可使用。
+
+在 <https://marketvix.org/agents> 创建个人 Key，并仅在客户端私密请求头设置 `Authorization: Bearer <个人 Key>`。不要把 Key 写入提示词、工具参数或共享配置。已验证免费账号每日 2 次深度查询、最多 2 个有效 Key；Pro 每日 20 次（个股估值最多 10 次）、最多 5 个有效 Key。新注册验证邮箱赠 7 天 Pro 体验。同账号的 OAuth、个人 Key、MCP 与 REST 共享额度，北京时间零点重置。同一日的相同参数与数据版本命中 `deduplicated: true` 时不重复扣次。
+
+查看 `meta.quota` 获取实际剩余次数。收到 `EMAIL_NOT_VERIFIED` 时提示验证邮箱。遇到日配额或网络上限时，可在重置后重试或使用 [Pro 会员权益](https://marketvix.org/membership)。超限不会自动付费。如用户明确选择按次购买，先按第 4.2 节检查已有订单，再以移除 `Authorization` 的 REST 请求进入下述流程。
 
 ## 1. 服务路由总览（自然语言 → 端点）
 
@@ -30,11 +34,11 @@ metadata:
 | 按行业与盈利阶段选用同业 PB/ROE、周期 PE、现金流折现（DCF）等模型，返回估值区间、权重与取舍理由、可比同业、反向估值与财报风险提示 | **服务 3：个股财报估值** | `https://marketvix.org/api/agent/v1/stock-valuation` | `¥0.80` | `API_E1E97C27E20441A0` |
 | 中国国债 3M–30Y 收益率及周/月变化、期限利差、近 20 日股债四象限、四大宽基指数 PE/PB 和换手率 | **服务 4：国债曲线与宽基估值** | `https://marketvix.org/api/agent/v1/macro-rates-valuation` | `¥0.15` | `API_D312386B06934147` |
 
-> 若需多图联动浏览或高频深度研究（4 个接口各调用 1 次合计 `¥1.75/天`），可顺带提示用户站内 Pro 会员权益：<https://marketvix.org/membership>（网页端提供交互图表与无限次查询）。
+> REST 按次购买四项报告各一份合计 `¥1.75`。交互图表、全市场筛选和 Pro 权益见 <https://marketvix.org/membership>。
 
 ### 1.1 免付费前置探针接口（无需支付 / 无需登录）
 
-在发起付费调用前，Agent 可先调用以下免费接口核对发布日历、消歧股票代码或获取市场脉搏预览：
+发起深度查询前，Agent 可先调用以下免费接口核对发布日历、消歧股票代码或获取市场脉搏预览：
 
 | 用途 | 请求地址 | 说明 |
 | --- | --- | --- |
@@ -83,7 +87,7 @@ metadata:
 
 ## 4. 标准调用与支付宝 HTTP 402 支付闭环
 
-严格按以下 4 步执行，禁止跳过校验或伪造凭证：
+用户选择 REST 按次购买时，严格按以下 4 步执行，禁止跳过校验或伪造凭证：
 
 1. **首次询价时获取校验结果或 402 账单**：
    - 继续同一购买前先找原单，按第 4.2 节处理。首次询价可使用 `curl` 或 HTTP 客户端向目标端点发送 `POST`，带上 `Content-Type: application/json` 与 JSON 请求体。
