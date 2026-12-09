@@ -2,7 +2,7 @@
 name: marketvix-a-share
 description: 查询 A 股日频收盘数据与财报估值。免登录查发布日期、股票代码及涨跌概览；支持 OAuth 2.1，验证邮箱后免费每日 2 次深度查询（Pro 每日 20 次），或经确认通过 REST 按次调用。深度工具覆盖期权隐波与实际波动率、期限倒挂、持仓峰值行权价、PCR、期指基差与席位、两融，收盘涨跌停与行业轮动，国债曲线与宽基估值，以及按行业和盈利阶段选模的个股估值（PB/ROE、周期 PE、DCF 等），返回估值区间、模型权重及取舍理由。
 metadata:
-  version: "1.6.1"
+  version: "1.6.2"
   author: "MarketVIX"
   homepage: "https://marketvix.org"
   skill_url: "https://marketvix.org/skill.md"
@@ -21,7 +21,7 @@ metadata:
 
 优先在支持 OAuth 2.1 的客户端连接 `https://marketvix.org/mcp/oauth`（Streamable HTTP），按提示登录授权。`https://marketvix.org/mcp` 可匿名发现全部 7 个工具并调用 3 个免费探针，也可使用对应资源的 OAuth 令牌或个人 Key。`mcp:pro` 是深度工具的授权标识，免费账号验证邮箱后也可使用。
 
-在 <https://marketvix.org/agents> 创建个人 Key，并仅在客户端私密请求头设置 `Authorization: Bearer <个人 Key>`。不要把 Key 写入提示词、工具参数或共享配置。已验证免费账号每日 2 次深度查询、最多 2 个有效 Key；Pro 每日 20 次（个股估值最多 10 次）、最多 5 个有效 Key。新注册验证邮箱赠 7 天 Pro 体验。同账号的 OAuth、个人 Key、MCP 与 REST 共享额度，北京时间零点重置。同一日的相同参数与数据版本命中 `deduplicated: true` 时不重复扣次。
+在 <https://marketvix.org/agents> 创建个人 Key，并仅在客户端私密请求头设置 `Authorization: Bearer <个人 Key>`。不要把 Key 写入提示词、工具参数或共享配置。已验证邮箱的免费账号每日可用 2 次深度查询，当前有效 Key 少于 2 个时可新增。Pro 每日 20 次（个股估值最多 10 次），最多 5 个有效 Key。Pro 或体验期结束后，已有 Key 仍可使用、轮换和吊销，所有 Key 共享降级后账号的当日额度。新注册验证邮箱赠 7 天 Pro 体验。同账号的 OAuth、个人 Key、MCP 与 REST 共享额度，北京时间零点重置。同一日的相同参数与数据版本命中 `deduplicated: true` 时不重复扣次。
 
 查看 `meta.quota` 获取实际剩余次数。收到 `EMAIL_NOT_VERIFIED` 时提示验证邮箱。遇到日配额或网络上限时，可在重置后重试或使用 [Pro 会员权益](https://marketvix.org/membership)。超限不会自动付费。如用户明确选择按次购买，先按第 4.2 节检查已有订单，再以移除 `Authorization` 的 REST 请求进入下述流程。
 

@@ -27,11 +27,11 @@ MarketVIX provides end-of-day A-share market data and company-specific valuation
 
 连接后应发现 **7 个工具**。第一次可以问：“仅调用免费的 `get_market_status`，告诉我最新已发布数据的日期，不调用深度工具。”另外两个免费工具为 `search_a_share_stock` 和 `get_market_pulse_preview`。
 
-## Pro 会员与按次付费是两条不同路径
+## 账号配额与按次购买
 
 - 深度工具：`get_market_snapshot`（市场快照）、`get_close_review`（收盘复盘）、`get_stock_valuation`（个股估值）、`get_macro_rates_valuation`（国债曲线与宽基估值）。已验证邮箱的免费用户与 Pro 会员可在 [官网 Agent 页](https://marketvix.org/agents) 创建 Key，在客户端的**私有请求头**配置 `Authorization: Bearer <个人 Key>`。不要将真实 Key 放进聊天、仓库或分享的配置文件。
-- 同账号所有 Key 在 REST 与 MCP **共享**北京时间自然日 20 次深度调用，其中个股估值最多 10 次。没有 Key 或额度不足时不会自动转为扣款。
-- 验证邮箱后每日 2 次深度查询，Pro 每日 20 次（个股估值最多 10 次）。OAuth、个人 Key 和 REST 按账号共享额度，北京时间零点重置。
+- 验证邮箱后免费版每日 2 次深度查询，Pro 每日 20 次，其中个股估值最多 10 次。MCP 的 OAuth、个人 Key 与 REST 调用共享账号额度，北京时间零点重置。
+- 免费账号当前有效 Key 少于 2 个时可新增，Pro 最多 5 个。降级后已有 Key 仍可使用、轮换和吊销。
 - 如需按次购买，须先得到用户同意，改走 REST 的支付宝 HTTP 402 流程。详见 [Skill 使用说明](skills/marketvix-a-share/README.md)和[字段参考](skills/marketvix-a-share/references/api-schema.md)。
 
 ## 分享配置前保护你的 Key
