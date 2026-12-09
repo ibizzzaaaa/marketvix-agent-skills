@@ -45,6 +45,7 @@
     "membership_url": "https://marketvix.org/membership"
   },
   "distribution": {
+    "skill_version": "1.6.2",
     "public_repo": "https://github.com/ibizzzaaaa/marketvix-agent-skills"
   },
   "planned_distribution": {
