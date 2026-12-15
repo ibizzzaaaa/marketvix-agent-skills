@@ -27,6 +27,12 @@ MarketVIX provides end-of-day A-share market data and company-specific valuation
 
 连接后应发现 **7 个工具**。第一次可以问：“仅调用免费的 `get_market_status`，告诉我最新已发布数据的日期，不调用深度工具。”另外两个免费工具为 `search_a_share_stock` 和 `get_market_pulse_preview`。
 
+### 十分钟体验 · 核对大小盘隐波差
+
+按[接入说明](https://marketvix.org/agents?src=github)连接后，试着问「只用免费的工具，查最新复盘日的沪深 300 年化隐含波动率。中证 1000 的隐含波动率比它高还是低，相差多少个百分点？请给出交易日。」
+
+也可以运行[免费 Node.js 示例](https://github.com/ibizzzaaaa/marketvix-a-share-close/tree/main/examples/marketvix-pulse)，无需账号或密钥。对照[大小盘隐波差专题](https://marketvix.org/topics/size-spread?src=github)时，先确认交易日相同，再比较读数。
+
 ## 账号配额与按次购买
 
 - 深度工具：`get_market_snapshot`（市场快照）、`get_close_review`（收盘复盘）、`get_stock_valuation`（个股估值）、`get_macro_rates_valuation`（国债曲线与宽基估值）。已验证邮箱的免费用户与 Pro 会员可在 [官网 Agent 页](https://marketvix.org/agents) 创建 Key，在客户端的**私有请求头**配置 `Authorization: Bearer <个人 Key>`。不要将真实 Key 放进聊天、仓库或分享的配置文件。
